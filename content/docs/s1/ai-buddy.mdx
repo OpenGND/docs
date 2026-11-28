@@ -1,0 +1,31 @@
+---
+title: AI Buddy (v1.1.0)
+description: Real-time desk voice companion, NVS-persistent alarms & timers, LLM Hardware Function Tools, and 4× compressed TF card recordings.
+---
+
+**AI Buddy (`convoai-clock v1.1.0`)** turns OpenGND S1 into a calm, responsive AI desk companion with real hardware capabilities.
+
+## Key Capabilities
+
+- **Voice Conversation (BYOK or Local LAN)**: Connect your own OpenAI-compatible API key or local LAN LLM endpoint — zero mandatory cloud subscription.
+- **NVS-Persistent Alarms & Timers**: Alarms and countdown timers are persisted to ESP32-S3 NVS flash so they survive reboots and power cycles.
+- **Hardware Function Tools RPC**: Your AI model can invoke real hardware tools directly on OpenGND S1 via `POST /api/v1/tools/exec`:
+  - `set_alarm` / `list_alarms` / `delete_alarm`
+  - `start_timer` / `cancel_timer`
+  - `set_volume` / `set_brightness`
+  - `start_recording` / `stop_recording` (writes 8KB/s IMA-ADPCM `.ognd` directly to TF card)
+- **4× Compressed Raw Download**: OpenGND Hub pulls `.ognd` recordings via `GET /api/v1/recordings/raw?name=...` (4× smaller and faster over Wi-Fi than uncompressed WAV) and decodes them locally in Rust.
+- **Clean 5-Row On-Device Settings**:
+  1. Volume
+  2. Brightness
+  3. Auto brightness
+  4. TF Recorder (`REC` / `STOP`)
+  5. Power (`Power off`)
+
+## Example Hardware Tool RPC
+
+```bash
+curl -X POST http://<S1_LAN_IP>/api/v1/tools/exec \
+  -H "Content-Type: application/json" \
+  -d '{"tool":"start_timer","args":{"seconds":900,"label":"Deep Work"}}'
+```
