@@ -1,0 +1,57 @@
+---
+title: Meta Muse Gadget (v1.0.0)
+description: Turn OpenGND S1 into an official Meta Muse AI hardware peripheral using the Apache-2.0 Muse Gadget SDK with full battery safety gates.
+---
+
+## Overview
+
+**Meta Muse Gadget (`v1.0.0`)** is OpenGND's third official firmware for **OpenGND S1**, built directly from Meta's open-source [`facebookincubator/muse-gadget-sdk`](https://github.com/facebookincubator/muse-gadget-sdk) (`Apache-2.0`) using the hardened OpenGND S1 board support package (`board_opengnd_sku01.c`).
+
+It turns your OpenGND S1 into a dedicated physical voice, display, and rotary-crown terminal for the **Muse App** on iOS and Android — while preserving OpenGND's full 5-point Li-ion power safety architecture (`ognd_pwr_sup`).
+
+- **Binary**: `opengnd-clock-muse.bin` (`2.19 MB`)
+- **Download**: [`https://opengnd.com/firmware/opengnd-clock-muse.bin`](https://opengnd.com/firmware/opengnd-clock-muse.bin)
+- **SHA-256**: `a15311c0568ab655c162ef3481fdda1d9ccbfe6820499aca35165e1ada487179`
+
+## 1. Flash via OpenGND Hub
+
+1. Open **OpenGND Hub v3.0.4** on macOS or Windows.
+2. Connect your **OpenGND S1** over LAN Wi-Fi or USB-C.
+3. Select **Meta Muse Gadget (`v1.0.0`)** (or drop `opengnd-clock-muse.bin` into the local `.bin` flasher) and install into the inactive OTA slot.
+
+## 2. Configure Your Free Muse SDK Token
+
+No personal token is embedded in the official binary. Before pairing:
+
+1. Generate a free SDK token (`mgst_...`) at [`https://gadgets.muse.ai/settings/sdk-tokens`](https://gadgets.muse.ai/settings/sdk-tokens).
+2. Connect OpenGND S1 over USB-C and send your token over the USB serial console (`115200` baud):
+   ```text
+   >sdk_token=mgst_YOUR_TOKEN_HERE
+   ```
+   The device replies `@sdk_token ok` and stores it locally in NVS.
+
+## 3. Pair with the Muse App (iOS & Android)
+
+1. On boot, the 2.8" IPS screen displays **`MuseGadget-XXXXXX`**.
+2. Open the **Muse App** → **Settings → Devices**, enable **Developer mode**, and select **`MuseGadget-XXXXXX`**.
+3. Confirm the BLE passkey, provision Wi-Fi, and press the **top rotary crown (`IO14`)** when prompted to finish pairing.
+
+## 4. Physical Controls
+
+| Control | Action |
+| :--- | :--- |
+| **Top Crown Press (`IO14`)** | Hold to talk to Muse, release to send; press to confirm pairing or wake |
+| **Top Rotary Crown (`IO47/IO21`)** | Adjust speaker volume (`±5%` per detent) |
+| **Right Key (`SW4 · IO18`)** | Short press: Sleep/Wake · Double press: BLE setup · **Hold ≥ 4s**: Hardware 0V Power Off |
+| **Left Key (`SW3 · IO48`)** | Short press: Mute/Unmute · Hold ≥ 4s at boot: Hands-free USB Download Mode |
+| **Touchscreen (`CST226SE`)** | Swipe left for Settings; vertical drag for volume; tap to wake |
+
+## 5. Hardware Safety Gates Included
+
+Unlike generic dev-board builds, OpenGND S1's Muse Gadget firmware includes all 5 mandatory OpenGND power safety gates:
+
+- Early-boot `RTC_GPIO7` pad-held soft-power latch (`__esp_sys_init_fn_opengnd_sku01_power_hold_early`)
+- Independent `ognd_pwr_sup` supervisor task
+- Dual-stage silicon `WDT_RWDT` (`15s RESET_SYSTEM` → `+5s RESET_RTC`)
+- Hardware 0V battery cutoff (`SW4 ≥ 4s` or `SW4+SW3 ≥ 2s`) & `3.25V` 3-strike UVLO protection
+- `120s` RWDT anti-drain guard in USB Download Mode
