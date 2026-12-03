@@ -1,0 +1,32 @@
+---
+title: OpenGND S1 Comparison Guide
+description: Objective engineering comparison of OpenGND S1 vs bare ESP32-S3 dev boards and closed subscription AI hardware — including a factual 43-board survey of muse-gadget-sdk hardware.
+---
+
+## OpenGND S1 vs Alternatives
+
+When choosing desktop AI hardware or a ready-to-use device for the open-source [`muse-gadget-sdk`](https://github.com/facebookincubator/muse-gadget-sdk), most options fall into three distinct categories:
+
+| Dimension | **OpenGND S1** | **Bare ESP32-S3 Dev Boards** | **Closed Subscription AI Gadgets** |
+| :--- | :--- | :--- | :--- |
+| **Form Factor** | Finished white desk enclosure + built-in Li-ion battery | Exposed PCB; usually requires 3D-printed case & separate battery | Finished enclosure |
+| **Display & Controls** | 2.8" 320×240 IPS capacitive touch + **mechanical rotary crown** + 2 top keys | Touch screen common (42/43 boards); rotary encoder rare (1/43) | Small screen or LED-only |
+| **Audio Hardware** | ES7210 dual-mic array + ES8311 DAC + chambered speaker | Single mic or open-air mini speaker on most boards | Integrated mic/speaker |
+| **Firmware Freedom** | **3 switchable Apache-2.0 firmwares** (Muse Gadget SDK community port, AI Buddy BYOK/LAN, PocketNote Offline Recorder) | Open source, but DIY setup & maintenance per project | Locked vendor firmware |
+| **Subscription & Cloud Lock-in** | **Zero mandatory subscription**; works 100% locally/offline via OpenGND Hub | Zero subscription | Usually requires paid monthly cloud plan |
+| **Global Availability** | **Works worldwide** (AI Buddy & Offline Recorder work offline/BYOK outside the 6 Muse app countries) | Works worldwide (DIY) | Often region-locked or dead if vendor shuts down |
+| **Li-ion Battery Safety** | **5-point hardware supervisor** (`ognd_pwr_sup`, 2-stage RWDT, 0V cutoff, 3.25V UVLO) | Varies widely; many lack watchdog/UVLO/teardown-free rescue | Vendor-managed |
+
+## Factual Survey: Upstream `muse-gadget-sdk` Hardware Classes (43 Boards)
+
+Across the 43 boards documented in `muse-gadget-sdk/esp32/devices/`:
+
+- **Touchscreens are common** (42 of 43 boards include touch), and **battery pins/PMUs exist on 36 of 43 boards** — however, the vast majority ship as bare development PCBs without a finished acoustic chamber, desk stand, or pre-installed battery.
+- **Mechanical rotary encoders are rare** (only 1 of 43 upstream boards prior to OpenGND S1 included a rotary dial, paired with a single microphone).
+- **OpenGND S1** combines a finished desktop enclosure, built-in Li-ion battery, 2.8" IPS capacitive touch display, mechanical rotary crown (quadrature volume + push-to-talk / live call), ES7210 dual-mic + chambered ES8311 speaker, and 5-point battery safety gates — while letting you switch freely between the **Muse Gadget SDK community port (`v1.0.1`)**, **AI Buddy (`v1.1.0`)**, and **PocketNote Offline Recorder (`v2.0.0`)** via OpenGND Hub.
+
+## Quick Links
+
+- **Product & Purchase**: [https://opengnd.com/s1/buy](https://opengnd.com/s1/buy)
+- **Muse Gadget SDK Community Guide**: [https://docs.opengnd.com/s1/muse-gadget/](https://docs.opengnd.com/s1/muse-gadget/)
+- **Open-Source Firmware**: [https://github.com/OpenGND/s1-firmware](https://github.com/OpenGND/s1-firmware)
