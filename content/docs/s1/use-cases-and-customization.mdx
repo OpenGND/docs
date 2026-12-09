@@ -1,0 +1,64 @@
+---
+title: Use Cases & Customization
+description: Real-world desktop and portable battery scenarios for OpenGND S1, plus everything you can customize — from zero-code firmware switching and BYOK prompts to full Apache-2.0 ESP-IDF development.
+---
+
+## Why Built-In Battery + Open Hardware Matters
+
+Most ESP32-S3 AI dev boards are tethered to a USB cable on a bare PCB. **OpenGND S1** ships in a finished desktop enclosure with an **integrated Li-ion battery**, **2.8" 320×240 IPS capacitive touch display**, **mechanical rotary crown**, **ES7210 dual-mic array**, and **chambered ES8311 speaker** — so it works seamlessly both plugged in on your desk and unplugged on the go.
+
+## Everyday Scenarios
+
+### 1. Always-Ready Desktop AI Voice Terminal
+Keep OpenGND S1 on your desk (USB-C powered or running on battery) as a dedicated physical voice companion:
+- **Muse Gadget SDK Community Port (`v1.0.2`)**: Tap the top rotary crown (`IO14`) to start a hands-free bidirectional Wi-Fi live voice call with the Muse app, rotate the crown to adjust speaker volume (`±5%` per detent), or hold `IO14` to send a quick voice note.
+- **AI Buddy (`v1.1.0`)**: Connect your own API keys (BYOK) or local LAN AI server for voice chat, persistent NVS alarms and countdown timers, and Hardware Function Tools RPC — with zero monthly vendor subscription.
+
+### 2. Portable Battery-Powered Offline Meeting & Field Recorder
+Unplug the USB-C cable and take OpenGND S1 into a conference room, coffee shop, lecture hall, or interview:
+- Switch to **PocketNote Standalone AI Recorder (`v2.0.0`)** for 100% standalone recording straight to the onboard TF card (~8.5 hours of 8 KB/s IMA-ADPCM audio on a 256 MB card).
+- Choose between 3 live visual modes (`FX:SPEC` spectrum, `FX:TAPE` cassette reel, `FX:ASR` live subtitles over LAN).
+- **Battery-smart behavior**: When battery drops below 20%, PocketNote automatically disables Wi-Fi to maximize recording runtime, while `ognd_pwr_sup` enforces clean 3.25 V UVLO shutdown so recordings and the Li-ion cell stay protected.
+- Back at your desk, **OpenGND Hub** (macOS & Windows) syncs recordings at 4× compressed speed, runs **100% local Whisper.cpp transcription**, generates SVG mindmaps, and exports clean Markdown / Obsidian notes.
+
+### 3. Tactile Desk Controller & Maker HUD
+With a physical quadrature rotary crown (`IO47`/`IO21`), push switch (`IO14`), two dedicated top keys (`SW3` `IO48` and `SW4` `IO18`), 2.8" IPS touchscreen, Wi-Fi, BLE, and native USB Serial/JTAG (`303a:1001`), developers can repurpose S1 into:
+- A custom status HUD or Pomodoro / focus timer;
+- A push-to-talk trigger for local LLMs, Whisper servers, or home automation workflows;
+- A testbed for custom LVGL interfaces and ESP-IDF v6.1 audio pipelines.
+
+### 4. Global & Cloud-Independent Reliability
+Even if you live outside the 6 countries where the Muse app operates (US, CA, JP, SG, AU, UK) — or prefer not to rely on a single cloud provider — OpenGND S1 remains 100% useful worldwide with **AI Buddy (BYOK / LAN)** and **PocketNote (Offline Recorder)**.
+
+---
+
+## What You Can Customize
+
+### Zero-Code Customization (via OpenGND Hub)
+- **One-click firmware switching**: Swap between the **Muse Gadget SDK community port**, **AI Buddy**, and **PocketNote Offline Recorder** using dual-slot OTA with automatic rollback protection.
+- **Bring Your Own Keys / Local Models (BYOK & LAN)**: Point AI Buddy or PocketNote ASR to your preferred cloud API or local LAN inference server — no OpenGND cloud account required.
+- **Personal Muse SDK Token**: Inject your own free token from `gadgets.muse.ai` into local NVS over USB serial (`>sdk_token=mgst_...`) without rebuilding firmware.
+- **Audio & Display Preferences**: Adjust speaker volume via the mechanical crown or touch swipe, customize screen brightness, sleep timeout, and visual FX modes.
+
+### Full Open-Source Firmware Customization (Apache-2.0)
+Every hardware peripheral on OpenGND S1 is documented and open for custom ESP-IDF / LVGL firmware development:
+- **Pin Map & Drivers**: Full `board_pins.h` and `board_opengnd_sku01.c` covering NV3031A SPI LCD (`80 MHz`), Hynitron CST226SE I2C capacitive touch (`0x5A`), PCNT quadrature rotary crown (`IO47`/`IO21`), ES8311 DAC (`0x18`, NS4150B PA on `IO45`), and ES7210 dual-mic ADC (`0x40`).
+- **Muse Gadget SDK Fork**: Customize UI themes, wake words, or custom TTS endpoints directly from [`OpenGND/muse-gadget-sdk`](https://github.com/OpenGND/muse-gadget-sdk) (Apache-2.0).
+- **OpenGND S1 Firmware Repo**: Build or fork `convoai-clock` and `offline-recorder` from [`OpenGND/s1-firmware`](https://github.com/OpenGND/s1-firmware).
+
+---
+
+## Battery & Safety Checklist for Custom Firmware
+
+Because OpenGND S1 has an integrated Li-ion battery behind a soft-power PMOS latch (`Q1`/`Q3`), any custom firmware should preserve these 4 hardware conventions so your device stays unbrickable:
+
+1. **Latch `RTC_GPIO7` early at boot** (`rtc_gpio_hold_en(GPIO_NUM_7)` + `gpio_deep_sleep_hold_en()` in `ESP_SYSTEM_INIT_FN`) so USB resets and watchdog reboots never drop system power.
+2. **Preserve the factory partition table at `0x10000`** and never erase the `fctry` (`0x11000`) calibration partition.
+3. **Keep the 5-point `ognd_pwr_sup` safety supervisor**: dual-stage RWDT (`15s` system + `5s` RTC), physical 0 V hardware power-off (`SW4 >= 4s` or `SW4+SW3 >= 2s`), 3-strike `3.25 V` UVLO cutoff, and `120s` RWDT-protected USB Download rescue (`SW3`).
+4. **Teardown-free recovery**: Holding **`SW3` (top-left key, `IO48`) for ≥ 4 s at boot** (or ≥ 7 s at runtime) enters ROM USB Download Mode with power latched — no screwdriver required.
+
+## Related Links
+
+- **Hardware Safety Architecture**: [Hardware & Battery Safety](/s1/hardware-safety/)
+- **Objective Hardware Comparison**: [OpenGND S1 Comparison Guide](/s1/comparison/)
+- **Get OpenGND S1**: [https://opengnd.com/s1/buy](https://opengnd.com/s1/buy)

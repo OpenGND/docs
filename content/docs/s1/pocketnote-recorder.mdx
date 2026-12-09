@@ -1,0 +1,31 @@
+---
+title: PocketNote Recorder (v2.0.0)
+description: 100% standalone ESP32-S3 AI voice recorder with 3 visual FX faces, LAN Local Whisper / BYOK live subtitles, SVG mindmaps, and Obsidian export.
+---
+
+**PocketNote (`offline-recorder v2.0.0`)** runs **100% independently on ESP32-S3** — take OpenGND S1 anywhere without a phone or laptop.
+
+## Standalone Hardware Features
+
+- **3 Switchable Visual FX Modes**: Tap the FX display area (or twist the crown) to switch between:
+  - `FX:SPEC` — Real-time 20-bar Signal Orange audio spectrum analyzer
+  - `FX:TAPE` — Retro dual-reel cassette animation
+  - `FX:ASR` — Live streaming speech-to-text subtitle view
+- **~8.5 Hours Offline Storage on 256MB TF Card**: Records clean 16kHz 4-bit IMA-ADPCM (`8 KB/s`, `.ognd`) with instant timestamp bookmarks (`.bm`) and transcript sidecars (`.txt`).
+- **ESP32-Side Dynamic Live ASR**:
+  - **Primary (Home/Office LAN)**: Streams 4.5s VAD-gated speech directly from ESP32-S3 to OpenGND Hub's built-in local Whisper.cpp endpoint (`POST /v1/audio/transcriptions`) — zero API keys, 100% private.
+  - **Fallback (On the Go)**: Automatically falls back to your Cloud BYOK HTTPS endpoint when configured, or silently records 100% offline to TF card when no network is available.
+- **Low-Battery Power Guard**: Automatically disables Wi-Fi below **20% battery** to protect uninterrupted offline recording.
+
+## OpenGND Hub Notes, Mindmap & Agent Pipeline
+
+When back on your LAN, open **OpenGND Hub v3.0.4**:
+
+1. **One-Click Local `whisper.cpp`**: Download GGML models (`tiny`, `base`, `small-q5`) directly inside OpenGND Hub.
+2. **4× Compressed Fast-Sync**: Pulls `.ognd` files via `GET /api/v1/recorder/raw?name=...` and decodes to 16kHz PCM16 `.wav` locally.
+3. **AI Notes & Interactive SVG Mindmaps**: Generate structured meeting minutes, action items, insights, or visual SVG mindmaps using local Ollama or your BYOK LLM.
+4. **Obsidian Vault & Webhook**: Automatically writes Markdown notes + YAML frontmatter straight into your Obsidian Vault folder and optionally posts to your webhook.
+5. **Local Agent / MCP Notes API**: External AI agents on your machine can read your recordings' notes via:
+   - `GET http://127.0.0.1:18790/api/v1/notes/list`
+   - `GET http://127.0.0.1:18790/api/v1/notes/read?name=<file.md>`
+   - `GET http://127.0.0.1:18790/api/v1/notes/search?q=<keyword>`

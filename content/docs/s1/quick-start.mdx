@@ -1,0 +1,39 @@
+---
+title: Quick Start
+description: Get your OpenGND S1 connected, install OpenGND Hub, and switch between AI Buddy and PocketNote firmwares safely.
+---
+
+## 1. Install OpenGND Hub (macOS & Windows)
+
+Firmware switching on **OpenGND S1** is managed exclusively from **OpenGND Hub** on your computer to prevent accidental on-device firmware switches.
+
+- Download **OpenGND Hub v3.0.4** (`macOS ARM64 .dmg` or `Windows x64 .exe`) from the [Hub & Firmwares](https://opengnd.com/studio) page.
+- Launch OpenGND Hub — no account login is required for local device management, firmware OTA, or local Whisper.cpp transcription.
+- **First-time launch note**:
+  - **macOS (Apple Silicon)**: Drag `OpenGND Hub` to `Applications`, then right-click → **Open** on first launch (or allow under **System Settings → Privacy & Security**).
+  - **Windows (x64)**: If Windows SmartScreen appears, click **More info → Run anyway**.
+
+## 2. Connect OpenGND S1
+
+You can connect OpenGND S1 in two ways:
+
+1. **Same Wi-Fi LAN (Recommended)**: OpenGND Hub automatically discovers OpenGND S1 on your local network via mDNS (`opengnd-clock.local` or `opengnd-recorder.local`) or by LAN IP.
+2. **USB-C Cable**: Plug OpenGND S1 directly into your Mac or Windows PC over USB-C for deterministic flashing, Wi-Fi provisioning, or recovery.
+
+## 3. Switch Between Verified Firmwares
+
+OpenGND S1 uses a **Dual-Slot OTA (`ota_0` / `ota_1`)** partition table with automatic rollback protection:
+
+1. Open **OpenGND Hub → System & Connect**.
+2. Select either **AI Buddy (`v1.1.0`)** or **PocketNote Standalone AI Recorder (`v2.0.0`)**.
+3. Click **Install / Switch**. OpenGND Hub verifies SHA-256 integrity, writes the inactive OTA slot, and reboots cleanly. If a boot ever fails health verification, the bootloader automatically rolls back to the previous working slot.
+
+## 4. Physical Controls Overview
+
+| Control | Action |
+| :--- | :--- |
+| **Top Rotary Crown (`IO47/IO21`)** | Adjust volume, scroll menus, or switch recorder visual FX modes |
+| **Top Crown Press (`IO14`)** | Talk / Confirm (AI Buddy) or Start / Stop Recording (PocketNote) |
+| **Left Key (`SW3 · IO48`)** | Back / Cancel |
+| **Right Key (`SW4 · IO18`)** | Short press: Device Settings (AI Buddy). **Hold ≥ 4s**: Hardware 0V Power Off |
+| **Chord (`SW4 + SW3 ≥ 2s`)** | Emergency hardware 0V battery cut |
