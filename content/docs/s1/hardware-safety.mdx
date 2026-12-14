@@ -1,0 +1,31 @@
+---
+title: Hardware Pinout & Battery Safety
+description: OpenGND S1 ESP32-S3 GPIO pinmap, 5-point Li-Ion anti-deadlock safety gates, and USB-C recovery procedure.
+---
+
+Every official OpenGND S1 firmware enforces strict hardware power-safety gates so a battery-powered device can never deadlock or drain a cell into under-voltage lockup.
+
+## Core Hardware Specifications
+
+| Subsystem | Component / Spec |
+| :--- | :--- |
+| **MCU** | ESP32-S3 (`8 MB PSRAM`, `16 MB Flash`, Dual-Slot OTA `ota_0` @ `0x40000` / `ota_1` @ `0x790000`) |
+| **Display** | 2.8" `320×240` IPS LCD (`NV3031A`, 40 MHz SPI3) + `CST226SE` Capacitive Touch |
+| **Audio** | `ES7210` Dual-Mic Array + `ES8311` DAC & Chambered Speaker |
+| **Storage** | MicroSD TF Card Slot (FATFS `/sdcard`) |
+| **Controls** | Rotary Encoder (`IO47` / `IO21`), Crown Push (`IO14`), Return (`SW3 · IO48`), Settings/Power (`SW4 · IO18`) |
+| **Power Latch** | `RTC_GPIO7` (`IO7`) hardware power hold + `Q1` 0V cut circuit |
+
+## 5 Mandatory Li-Ion Battery Safety Gates
+
+1. **Independent Power Supervisor (`ognd_pwr_sup`)**: High-priority FreeRTOS task that waits for key release before arming power chords.
+2. **Dual-Stage RTC Watchdog (RWDT)**: `15s` `RESET_SYSTEM` → `+5s` `RESET_RTC` hard cut to break any bootloop.
+3. **Physical 0V Hardware Power Off**: Hold `SW4 ≥ 4s` or chord `SW4 + SW3 ≥ 2s` to cut `IO7` to true `0V`.
+4. **Download-Mode Hang Guard**: `120s` RWDT guard prevents battery drain if accidentally left in USB download mode.
+5. **Under-Voltage Lockout (UVLO)**: 3 consecutive battery readings `< 3.25V` trigger automatic safe shutdown.
+
+## USB-C Recovery (Unbrick Procedure)
+
+1. Connect OpenGND S1 to your computer via USB-C.
+2. Hold `SW3` (`IO48`) while powering on (or hold `SW3 ≥ 7s` while running) to enter native ESP32-S3 USB-Serial/JTAG download mode.
+3. Use **OpenGND Hub** or `esptool` to flash `opengnd-clock-convoai.bin` or `opengnd-clock-recorder.bin` to `0x40000` (and clear `otadata` at `0x35000` if resetting the active boot slot).

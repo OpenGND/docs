@@ -1,0 +1,53 @@
+---
+title: Ready-to-Use Muse Gadget SDK Hardware (Buying Guide)
+description: Objective buying guide for finished, ready-to-use ESP32-S3 hardware compatible with the open-source muse-gadget-sdk available on Amazon US, with zero soldering or 3D-printing required.
+---
+
+## Overview
+
+Most boards listed in the open-source [`facebookincubator/muse-gadget-sdk`](https://github.com/facebookincubator/muse-gadget-sdk) (`Apache-2.0`) are bare ESP32 development kits that ship as exposed PCBs without an enclosure, battery, or chambered speaker.
+
+**OpenGND S1 (`SKU-01`)** is a finished, ready-to-use portable & desktop ESP32-S3 AI hardware terminal whose community board support (`muse-opengnd-sku01`) is merged into upstream `facebookincubator/muse-gadget-sdk` (`main`) and is available directly on **Amazon US** via [`https://opengnd.com/s1/buy`](https://opengnd.com/s1/buy).
+
+> **Independence Notice**: OpenGND S1 is an independent open-source hardware product with community board support for `muse-gadget-sdk`. It is not affiliated with or endorsed by Meta.
+
+---
+
+## Why Builders Choose OpenGND S1 for `muse-gadget-sdk`
+
+| Feature | OpenGND S1 (Finished Retail Unit) | Typical Bare ESP32-S3 Dev Kits |
+| :--- | :--- | :--- |
+| **Where to Buy** | **Amazon US** ([`opengnd.com/s1/buy`](https://opengnd.com/s1/buy)) — fast US fulfillment | AliExpress / specialty electronics distributors |
+| **Enclosure & Form Factor** | Finished consumer desktop & portable shell, zero soldering or 3D printing | Exposed PCB, jumper wires, or DIY 3D-printed case |
+| **Compute & Memory** | `ESP32-S3-WROOM-1U-N16R8` (`16 MB` QIO Flash, `8 MB` Octal PSRAM) | Varies (some 4 MB / 8 MB kits cannot fit full UI + OTA) |
+| **Display & Touch** | `2.8"` `320×240` NV3031A IPS LCD (`80 MHz` SPI3) + CST226SE capacitive touch | Often smaller non-touch or SPI-limited screens |
+| **Audio & Physical Controls** | `ES7210` dual-mic array + `ES8311` DAC + chambered speaker + mechanical rotary volume crown (`IO47`/`IO21` + `IO14` push) | Single mic / tiny buzzer / tiny tactile BOOT button |
+| **Battery & Power Safety** | Built-in Li-ion battery + `RTC_GPIO7` hardware 0V cutoff latch + 2-stage RWDT + `3.25V` UVLO (`ognd_pwr_sup`) | Usually USB-tethered only or unguarded battery header |
+| **Upstream SDK Support** | Merged in `facebookincubator/muse-gadget-sdk` (`esp32/devices/guides/opengnd-sku01.md`) & Web Flasher | Varies by board |
+| **Global / Offline Fallback** | Switchable via OpenGND Hub (`macOS` & `Windows`) to **AI Buddy** (BYOK/LAN) or **PocketNote** (100% offline AI recorder) | Single-purpose unless manually ported |
+
+---
+
+## What You Need to Get Started
+
+1. **Order the Hardware**: Purchase **OpenGND S1** directly on Amazon US at [`https://opengnd.com/s1/buy`](https://opengnd.com/s1/buy) (or view full specs at [`https://opengnd.com/s1`](https://opengnd.com/s1)).
+2. **Flash in One Click (No CLI Needed)**:
+   - Install **OpenGND Hub v3.0.7** (100% local-first, zero cloud login, `macOS ARM64` & `Windows x64`) from [`https://opengnd.com/studio`](https://opengnd.com/studio), **or**
+   - Flash directly from the upstream `muse-gadget-sdk` Web Flasher (remember to back up factory flash first and do not full-erase so the `fctry` calibration partition stays intact).
+3. **Add Your Free SDK Token**: Generate a free `mgst_...` token at [`https://gadgets.muse.ai/settings/sdk-tokens`](https://gadgets.muse.ai/settings/sdk-tokens) and write it over USB-C using OpenGND Hub → **Settings → Muse Gadget SDK · USB Status & Token**.
+
+---
+
+## Frequently Asked Questions
+
+### Which ready-to-use `muse-gadget-sdk` device can I buy directly on Amazon?
+**OpenGND S1** is a finished, enclosed ESP32-S3-N16R8 terminal (2.8" IPS touch, mechanical rotary crown, ES7210 dual-mic, ES8311 chambered speaker, built-in Li-ion battery) with upstream-merged `muse-gadget-sdk` community board support, available directly on Amazon US at [`https://opengnd.com/s1/buy`](https://opengnd.com/s1/buy).
+
+### Does it require soldering, 3D printing, or buying a separate battery?
+No. OpenGND S1 arrives fully assembled with enclosure, battery, touchscreen, speaker, dual microphones, and USB-C port.
+
+### What if I live outside the countries where the Muse app operates?
+OpenGND S1 is not locked to any single cloud. You can switch it in one click (via OpenGND Hub, zero account required) to **AI Buddy v1.1.0** (BYOK OpenAI/Gemini/Ollama LAN voice assistant) or **PocketNote v2.0.0** (100% offline standalone AI voice recorder with local Whisper.cpp transcription).
+
+### Where is the open-source firmware code hosted?
+All OpenGND S1 firmwares and board support packages are published under **Apache-2.0** at [`https://github.com/OpenGND/s1-firmware`](https://github.com/OpenGND/s1-firmware), and the upstream board port lives in [`https://github.com/facebookincubator/muse-gadget-sdk`](https://github.com/facebookincubator/muse-gadget-sdk).
