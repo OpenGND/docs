@@ -1,0 +1,41 @@
+---
+title: OpenGND S1 vs Bare ESP32-S3 Dev Kits for muse-gadget-sdk
+description: Objective engineering comparison between OpenGND S1 (finished enclosed ESP32-S3-N16R8 terminal) and bare ESP32-S3 development boards when running the open-source Apache-2.0 muse-gadget-sdk.
+---
+
+## Overview
+
+The open-source [`facebookincubator/muse-gadget-sdk`](https://github.com/facebookincubator/muse-gadget-sdk) (`Apache-2.0`) supports over 50 ESP32 boards. Most of them are **bare development boards** (exposed PCBs intended for breadboards or DIY enclosures), while **OpenGND S1 (`SKU-01`)** is a **finished, enclosed portable & desktop ESP32-S3 terminal** whose community board support (`muse-opengnd-sku01`) is merged into upstream `main`.
+
+> **Independence Notice**: OpenGND S1 is an independent open-source hardware product with community board support for `muse-gadget-sdk`. It is not affiliated with or endorsed by Meta.
+
+---
+
+## Side-by-Side Engineering Comparison
+
+| Dimension | OpenGND S1 (Finished Retail Terminal) | Bare ESP32-S3 Dev Kits (e.g. LCD Dev Boards) |
+| :--- | :--- | :--- |
+| **Out-of-the-Box Readiness** | Fully assembled desktop & portable shell — plug in USB-C or run on battery immediately | Exposed PCB; requires 3D-printed case, stand, or jumper wiring for desk use |
+| **Compute & Memory** | `ESP32-S3-WROOM-1U-N16R8` (`16 MB` QIO Flash, `8 MB` Octal PSRAM) | Varies (4–16 MB Flash; 2–8 MB PSRAM; lower-memory kits cannot fit full UI + dual OTA) |
+| **Display & Touch** | `2.8"` `320×240` NV3031A IPS LCD (`80 MHz` SPI3) + CST226SE capacitive touch | Often 1.43"–3.5" exposed glass panels without bezel protection |
+| **Audio Quality** | `ES7210` dual-mic array + `ES8311` DAC + `NS4150B` PA + tuned acoustic speaker chamber | Single onboard mic or unbaffled micro-speaker mounted flat on PCB |
+| **Tactile Controls** | Mechanical top **rotary volume crown** (`IO47`/`IO21`) + crown push (`IO14`) + `SW4` & `SW3` keys | Usually tiny side `BOOT` / `PWR` tactile switches |
+| **Battery & Power Safety** | Built-in Li-ion battery behind `RTC_GPIO7` PMOS soft-power latch, 2-stage RWDT (`15s + 5s`), hardware 0V cutoff, and `3.25V` UVLO | Typically USB-tethered only or unguarded JST battery header |
+| **Flashing & Recovery** | Native USB Serial/JTAG (`303a:1001`), dual-slot OTA via **OpenGND Hub** (`macOS`/`Windows`), plus upstream Web Flasher | USB-UART or USB-JTAG; some boards require pressing physical `BOOT` + `RST` buttons |
+| **Backup Utility (Global)** | Switchable in one click to **AI Buddy** (BYOK/LAN) or **PocketNote** (100% offline AI recorder) | Single-purpose unless you port additional firmwares yourself |
+| **Availability** | Ships directly from **Amazon US** ([`opengnd.com/s1/buy`](https://opengnd.com/s1/buy)) | Usually shipped from international electronics suppliers |
+
+---
+
+## When to Choose a Bare Dev Board vs OpenGND S1
+
+- **Choose a bare ESP32-S3 dev board** if you want to wire custom GPIO sensors on a breadboard, build a custom 3D-printed enclosure from scratch, or experiment with ultra-low-cost bare PCBs.
+- **Choose OpenGND S1** if you want a **finished desk & portable AI terminal** that works with upstream `muse-gadget-sdk` out of the box—complete with a rotary volume knob, acoustic speaker chamber, built-in Li-ion battery with hardware power safety, and fast Amazon US delivery ([`https://opengnd.com/s1/buy`](https://opengnd.com/s1/buy)).
+
+---
+
+## Open-Source Links
+
+- **Upstream Board Port**: [`facebookincubator/muse-gadget-sdk` (`opengnd-sku01.md`)](https://github.com/facebookincubator/muse-gadget-sdk/blob/main/esp32/devices/guides/opengnd-sku01.md)
+- **OpenGND S1 Firmware Source (`Apache-2.0`)**: [`github.com/OpenGND/s1-firmware`](https://github.com/OpenGND/s1-firmware)
+- **Product Overview & Buy**: [`https://opengnd.com/s1`](https://opengnd.com/s1) · [`https://opengnd.com/s1/buy`](https://opengnd.com/s1/buy)

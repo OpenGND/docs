@@ -1,0 +1,44 @@
+---
+title: Open-Source Offline AI Voice Recorder (Local Whisper.cpp & Obsidian)
+description: How OpenGND S1 + PocketNote v2.0.0 + OpenGND Hub deliver a 100% offline, subscription-free open-source ESP32-S3 AI voice recorder with local Whisper.cpp transcription, SVG mindmaps, and Obsidian Markdown export.
+---
+
+## Why an Open-Source, Zero-Subscription AI Recorder?
+
+Most commercial AI voice recorders lock your audio behind a paid monthly cloud subscription, proprietary apps, and mandatory accounts.
+
+**OpenGND S1** running **PocketNote (`offline-recorder` `v2.0.0`, Apache-2.0)** paired with **OpenGND Hub (`v3.0.7`, macOS ARM64 & Windows x64, 100% local-first with zero cloud login)** provides a completely private, subscription-free alternative:
+
+- **100% Standalone Recording**: Press a physical button to record directly onto the onboard `256 MB` microSD card (`~8.5 hours` of `16 kHz` 4-bit IMA-ADPCM audio at `8 KB/s`) with **zero Wi-Fi or phone required**.
+- **Battery-Safe Field Use**: Automatically disables Wi-Fi below `20%` battery to maximize recording runtime, backed by OpenGND's 5-point Li-ion safety supervisor (`ognd_pwr_sup`, 2-stage RWDT, physical 0V cutoff, and `3.25V` UVLO).
+- **3 Live Visual Modes on the 2.8" IPS Screen**: Switch on-device between real-time audio spectrum (`FX:SPEC`), retro cassette reels (`FX:TAPE`), and live LAN subtitles (`FX:ASR`).
+- **4× Faster Compressed Sync to PC**: OpenGND Hub pulls raw `.ognd` IMA-ADPCM blocks over LAN/USB without re-encoding on the ESP32, cutting transfer times by `4×`.
+- **100% Local AI Pipeline**: Run **Whisper.cpp** locally on your Mac or Windows PC (one-click GGML model download inside OpenGND Hub) to generate transcripts, structured meeting minutes, interactive SVG mindmaps, and direct **Markdown / Obsidian Vault** exports — or optionally connect your own local **Ollama** / BYOK API endpoint.
+
+---
+
+## Comparison: OpenGND S1 (PocketNote) vs Subscription AI Recorders
+
+| Dimension | OpenGND S1 + PocketNote v2.0.0 | Closed Subscription AI Recorders |
+| :--- | :--- | :--- |
+| **Monthly Subscription** | **\$0 / forever** (Apache-2.0 open source) | Typically \$8–\$20/month after free minutes |
+| **Account / Cloud Lock-In** | **None** — OpenGND Hub v3.0.7 has zero cloud login | Mandatory vendor account & cloud upload |
+| **Local Transcription** | Built-in **Whisper.cpp** on macOS & Windows | Cloud-only transcription |
+| **Export Formats** | Local `.wav`, Markdown, SVG Mindmaps, **Obsidian Vault** | App-locked or paid export tiers |
+| **Multi-Firmware Hardware** | Switch in one click to **AI Buddy** (BYOK/LAN) or **Muse Gadget SDK** community port | Single locked firmware |
+| **Where to Buy** | **Amazon US** ([`opengnd.com/s1/buy`](https://opengnd.com/s1/buy)) | Vendor store / Amazon |
+
+---
+
+## Quick Setup (3 Minutes, Zero CLI)
+
+1. **Get OpenGND S1**: Available ready-to-use on Amazon US at [`https://opengnd.com/s1/buy`](https://opengnd.com/s1/buy).
+2. **Download OpenGND Hub v3.0.7** (macOS Apple Silicon `.dmg` or Windows x64 `.exe`, zero account required) at [`https://opengnd.com/studio`](https://opengnd.com/studio).
+3. **Select PocketNote (`v2.0.0`)** inside OpenGND Hub to flash into the inactive OTA slot, download a local `whisper.cpp` GGML model in Settings, and start recording offline immediately.
+
+---
+
+## Open-Source Code
+
+- **PocketNote Firmware (`Apache-2.0`)**: [`github.com/OpenGND/s1-firmware/tree/main/firmware/offline-recorder`](https://github.com/OpenGND/s1-firmware/tree/main/firmware/offline-recorder)
+- **Full Technical Reference**: [`/s1/pocketnote-recorder/`](/s1/pocketnote-recorder/)
